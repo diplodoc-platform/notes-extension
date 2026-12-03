@@ -2,9 +2,12 @@ import {build} from '@diplodoc/infra/esbuild';
 import * as sass from 'sass';
 import {execFileSync} from 'node:child_process';
 import {cpSync, mkdirSync, rmSync, writeFileSync} from 'node:fs';
+import {createRequire} from 'node:module';
+
+const tsc = createRequire(import.meta.url).resolve('typescript/bin/tsc');
 
 rmSync('build', {recursive: true, force: true});
-execFileSync(process.execPath, ['node_modules/typescript/bin/tsc', '-p', 'tsconfig.publish.json'], {
+execFileSync(process.execPath, [tsc, '-p', 'tsconfig.publish.json'], {
     stdio: 'inherit',
 });
 for (const format of ['cjs', 'esm']) {
