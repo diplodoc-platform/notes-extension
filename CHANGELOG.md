@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.1](https://github.com/diplodoc-platform/notes-extension/compare/v1.0.0...v1.0.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **build:** resolve the TypeScript compiler from the package ([8d544ea](https://github.com/diplodoc-platform/notes-extension/commit/8d544ea0721f7b08cd77725bc26e6c0b3b0b4fa5))
+* **ci:** refresh trusted Notes dependency policy ([c23b126](https://github.com/diplodoc-platform/notes-extension/commit/c23b1266b9a5e5e85292b08522ddb4115eceb36d))
+
 ## 1.0.0 (2026-11-26)
 
 
