@@ -13,7 +13,5 @@ exclude:
     reason: 'Release Please owns the released version, which can differ from the prerelease package version.'
   - path: .github/dependency-policy.yml
     reason: 'Preserve the reviewed Notes pins until the shared registry includes the supported Notes dependency graph.'
-  - path: .github/workflows/dependency-policy-check.yml
-    reason: 'Keep the exact-pin check on the infra revision containing the reviewed Notes policy.'
   - path: .github/workflows/dependency-risk-assessment.yml
-    reason: 'Keep the risk assessment on the same reviewed Notes policy revision.'
+    reason: 'The master ruleset requires risk assessment on every PR, including PRs without dependency changes.'
