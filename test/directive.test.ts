@@ -23,6 +23,16 @@ it('keeps the old callback valid for a minimal core-only host', () => {
 });
 
 describe('note directive parity', () => {
+    it('should mark each opening token with its source syntax', () => {
+        const md = new MarkdownIt().use(
+            createNotesPlugin(undefined, undefined, {directiveSyntax: 'enabled'}),
+        );
+        const source = [oldNote('info'), newNote('info')].join('\n\n');
+        const notes = md.parse(source, {}).filter((token) => token.type === 'yfm_note_open');
+
+        expect(notes.map((token) => token.markup)).toEqual(['{%', ':::note']);
+    });
+
     for (const lang of Object.keys(TITLES)) {
         it.each(kinds)(`${lang} %s retains the legacy output and semantic token fields`, (type) => {
             const legacy = new MarkdownIt().use(createNotesPlugin(), {lang});

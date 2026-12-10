@@ -26,6 +26,7 @@ type NoteEmission = {
     start: number;
     close: number;
     bodyStart: number;
+    markup: '{%' | ':::note';
     removeCount: number;
     type: string;
     title: string;
@@ -35,6 +36,7 @@ type NoteEmission = {
 function emitNote<Token extends NoteToken>(state: NoteState<Token>, note: NoteEmission): void {
     const {tokens, env} = state;
     const open = new state.Token('yfm_note_open', 'div', 1);
+    open.markup = note.markup;
     open.attrSet('class', `yfm-note yfm-accent-${note.type}`);
     open.attrSet('note-type', note.type);
     open.map = tokens[note.start].map;
@@ -147,6 +149,7 @@ export function createNotesPlugin(
             emitNote(state, {
                 start,
                 close: closeTokenIdx,
+                markup: marker ? ':::note' : '{%',
                 bodyStart: start + (marker ? 1 : 3),
                 removeCount: closeTokenIdx - start + (marker ? 1 : 3),
                 type,

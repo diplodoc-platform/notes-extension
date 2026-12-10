@@ -8,6 +8,7 @@ import type {
 export interface NoteToken {
     type: string;
     content: string;
+    markup?: string;
     map: [number, number] | null;
     block: boolean;
     attrSet(name: string, value: string): void;
