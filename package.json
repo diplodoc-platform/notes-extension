@@ -78,8 +78,8 @@
   "devDependencies": {
     "@diplodoc/infra": "2.6.0",
     "@types/node": "^22.19.11",
-    "@typescript-eslint/eslint-plugin": "8.72.1",
-    "@typescript-eslint/parser": "8.72.1",
+    "@typescript-eslint/eslint-plugin": "8.76.0",
+    "@typescript-eslint/parser": "8.76.0",
     "@vitest/coverage-v8": "^4.1.9",
     "markdown-it": "^15.0.3",
     "playwright": "^1.60.0",
